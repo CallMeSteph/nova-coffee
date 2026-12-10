@@ -1,6 +1,7 @@
 import Image from "next/image";
 import handsImage from "@/assets/images/about-hands.jpg";
 import { Container } from "@/components/ui/container";
+import { PhotoFrame } from "@/components/ui/photo-frame";
 import { SoftText } from "@/components/ui/soft-text";
 
 /**
@@ -40,7 +41,11 @@ export function AboutHero() {
 
         {/* Photograph */}
         <figure className="col-span-12 -mr-(--gutter) ml-[12%] mt-14 sm:ml-[28%] lg:col-span-5 lg:col-start-1 lg:row-span-2 lg:row-start-2 lg:mx-0 lg:mt-14">
-          <div className="grain relative aspect-[4/5] overflow-hidden bg-linen animate-reveal [animation-delay:200ms]">
+          <PhotoFrame
+            mat="start"
+            matClassName="animate-fade-in [animation-delay:900ms]"
+            className="aspect-[4/5] animate-reveal [animation-delay:200ms]"
+          >
             <Image
               src={handsImage}
               alt="Dos manos sostienen una taza de café con arte latte, vistas de cerca."
@@ -51,8 +56,8 @@ export function AboutHero() {
               sizes="(min-width: 90rem) 62rem, (min-width: 64rem) 70vw, (min-width: 40rem) 135vw, 165vw"
               className="object-cover object-[58%_50%] saturate-[.9]"
             />
-          </div>
-          <figcaption className="mr-(--gutter) mt-4 flex items-baseline justify-between gap-6 text-xs text-ink-muted lg:mr-0">
+          </PhotoFrame>
+          <figcaption className="mr-(--gutter) mt-[calc(var(--mat-offset)+1rem)] flex items-baseline justify-between gap-6 text-xs text-ink-muted lg:mr-0">
             <span className="eyebrow text-[0.6875rem] tabular-nums">Fig. 01</span>
             <span className="font-display text-sm italic">Un momento entre las manos.</span>
           </figcaption>

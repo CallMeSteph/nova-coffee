@@ -6,7 +6,7 @@ import { projectFacts } from "@/config/contact";
 /** What the project is and who made it, set like the colophon of a magazine on linen. */
 export function ContactChannels() {
   return (
-    <section aria-labelledby="channels-title" className="bg-linen py-section">
+    <section id="informacion" aria-labelledby="channels-title" className="bg-linen py-section">
       <Container className="grid grid-cols-12 sm:gap-x-[24px] lg:gap-x-[40px]">
         <Reveal className="col-span-12 lg:col-span-6">
           <p className="eyebrow flex items-center gap-4 text-roast">

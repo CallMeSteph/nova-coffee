@@ -36,3 +36,13 @@ export const primaryCta: NavItem = {
   label: "Explorar la carta",
   href: "/carta",
 };
+
+/**
+ * Way to the contact page from the footer and the mobile menu. It lands on the
+ * demonstration form, which sends nothing: keep the label free of promises
+ * such as "Envíanos un mensaje".
+ */
+export const contactCta: NavItem = {
+  label: "Ir a contacto",
+  href: "/contacto#formulario",
+};

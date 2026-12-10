@@ -154,6 +154,39 @@ El formulario es una **demostración**. Valida los campos en el navegador, pero
 **no envía ni almacena mensajes**: no hay servidor, correo ni servicio externo
 conectado. La interfaz lo indica antes y después de probarlo.
 
+El pie de página de todas las páginas enlaza a `/contacto#formulario` con el
+texto «Ir a contacto» (`contactCta` en `src/config/site.ts`), y la cabecera de
+Contacto ofrece atajos a `#informacion` y `#formulario`. Ninguno de esos textos
+promete que el mensaje se envíe.
+
+### Integración pendiente
+
+Para que el formulario envíe mensajes de verdad haría falta:
+
+1. Un destino real (correo o servicio de formularios) y la decisión de quién
+   responde. No se añade ningún canal inventado a `src/config/contact.ts`.
+2. Un envío en el servidor (por ejemplo, una Server Action) que repita la
+   validación de `src/lib/contact/validate.ts`, con protección contra spam y
+   límite de envíos.
+3. Añadir el dominio del servicio a `connect-src` o `form-action` de la política
+   de contenido en `next.config.ts`, si el envío sale del propio sitio.
+4. Sustituir el estado `demo` de `src/lib/contact/use-contact-form.ts` por
+   estados de envío y error, y actualizar los textos «Probar formulario» y
+   «Formulario de demostración», además de la descripción de `/contacto`.
+5. Una política de privacidad que explique qué datos se guardan.
+
+## Fotografías en la maquetación
+
+Las fotos se colocan con `PhotoFrame` (`src/components/ui/photo-frame.tsx`):
+se presentan como copias impresas, con un filete fino, una caída de luz
+discreta hacia las esquinas y una sombra de contacto cálida (utilidad
+`photo-print` en `globals.css`), además del grano. Las portadas de cada página
+y la lámina cuadrada de Nosotros llevan un paspartú de arena desplazado
+(`mat="start" | "end"`), siempre hacia el lado de la página y nunca hacia el
+borde por el que la foto sangra en móvil. Las fotos que ocupan todo el ancho en
+móvil usan `max-lg:photo-flush`, que retira sombra y filete. Las esquinas se
+mantienen rectas.
+
 ## SEO y seguridad
 
 ### SEO e indexación
@@ -191,6 +224,8 @@ en el HTML**. HSTS no está activado.
 - [ ] Valorar HSTS cuando exista HTTPS en producción.
 - [ ] Comprobar las cabeceras en la plataforma de despliegue.
 - [ ] Revisar el sitio en navegadores y dispositivos reales.
+- [ ] Conectar el formulario a un destino real o mantenerlo como demostración
+  (ver «Integración pendiente»).
 
 ## Autoría
 

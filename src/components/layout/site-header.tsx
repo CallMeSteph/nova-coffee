@@ -7,14 +7,16 @@ import { primaryCta } from "@/config/site";
 /**
  * Sticky header with a translucent cream surface. The blur lives on a
  * background layer, not on <header>, because backdrop-filter would turn the
- * header into the containing block of the fixed mobile panel.
+ * header into the containing block of the fixed mobile panel. While the
+ * mobile menu is open the surface turns opaque, so the page it covers does
+ * not show through behind the logo.
  */
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 isolate h-(--header-height)">
+    <header className="group/header sticky top-0 z-40 isolate h-(--header-height)">
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 border-b border-espresso/10 bg-cream/85 backdrop-blur-md"
+        className="absolute inset-0 -z-10 border-b border-espresso/10 bg-cream/85 backdrop-blur-md group-has-[[aria-expanded=true]]/header:bg-cream"
       />
       <div className="mx-auto grid h-full w-full max-w-(--container-page) grid-cols-[1fr_auto] items-center px-[min(var(--gutter),6.4vw)] lg:grid-cols-[1fr_auto_1fr]">
         <Logo className="justify-self-start" />
