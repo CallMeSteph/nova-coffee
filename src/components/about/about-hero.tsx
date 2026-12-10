@@ -7,7 +7,7 @@ import { SoftText } from "@/components/ui/soft-text";
 /**
  * About opening: the home cover turned around, with the portrait on the left
  * and the headline on the right. On small screens the headline leads and the
- * photo bleeds off the right edge.
+ * print hangs from the right margin, its mat showing to the left.
  */
 export function AboutHero() {
   return (
@@ -40,11 +40,11 @@ export function AboutHero() {
         </h1>
 
         {/* Photograph */}
-        <figure className="col-span-12 -mr-(--gutter) ml-[12%] mt-14 sm:ml-[28%] lg:col-span-5 lg:col-start-1 lg:row-span-2 lg:row-start-2 lg:mx-0 lg:mt-14">
+        <figure className="col-span-12 ml-[12%] mt-14 sm:ml-[28%] lg:col-span-5 lg:col-start-1 lg:row-span-2 lg:row-start-2 lg:mx-0 lg:mt-14">
           <PhotoFrame
             mat="start"
-            matClassName="animate-fade-in [animation-delay:900ms]"
-            className="aspect-[4/5] animate-reveal [animation-delay:200ms]"
+            reveal
+            className="aspect-[4/5]"
           >
             <Image
               src={handsImage}
@@ -53,11 +53,11 @@ export function AboutHero() {
               placeholder="blur"
               loading="eager"
               fetchPriority="high"
-              sizes="(min-width: 90rem) 62rem, (min-width: 64rem) 70vw, (min-width: 40rem) 135vw, 165vw"
+              sizes="(min-width: 90rem) 62rem, (min-width: 64rem) 70vw, (min-width: 40rem) 122vw, 148vw"
               className="object-cover object-[58%_50%] saturate-[.9]"
             />
           </PhotoFrame>
-          <figcaption className="mr-(--gutter) mt-[calc(var(--mat-offset)+1rem)] flex items-baseline justify-between gap-6 text-xs text-ink-muted lg:mr-0">
+          <figcaption className="mt-[calc(var(--mat-offset)+1rem)] flex items-baseline justify-between gap-6 text-xs text-ink-muted">
             <span className="eyebrow text-[0.6875rem] tabular-nums">Fig. 01</span>
             <span className="font-display text-sm italic">Un momento entre las manos.</span>
           </figcaption>

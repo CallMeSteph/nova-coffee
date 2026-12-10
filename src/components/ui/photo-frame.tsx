@@ -3,32 +3,34 @@ import { cn } from "@/lib/utils";
 
 type PhotoFrameProps = {
   children: ReactNode;
-  /**
-   * Classes for the print itself: aspect ratio, height, entrance animation.
-   * Add `max-lg:photo-flush` (or similar) where the print bleeds edge to edge.
-   */
+  /** Classes for the print: aspect ratio or height. */
   className?: string;
   /**
-   * Side the paper mat shows on: a sand block offset behind the print, like a
-   * photograph laid on a sheet of card. Pick the side that faces the page,
-   * never the edge the print bleeds off. `none` leaves the print alone.
+   * Side the mat shows on: a sand card offset behind the print, low and to
+   * one side, as if the photograph had been laid on it. Pick the side that
+   * faces into the page so it is never cut by the screen edge. `none` leaves
+   * the print alone on the page.
    */
   mat?: "start" | "end" | "none";
-  /** Classes for the mat, e.g. to show it only from a breakpoint up. */
-  matClassName?: string;
+  /**
+   * Entrance for photographs in the first screen: the paper fades in and the
+   * image unveils inside it. The unveil clips only the image layer, so the
+   * print's shadow is never clipped with it.
+   */
+  reveal?: boolean;
 };
 
 /**
- * A photograph set on the page as a print rather than a pasted rectangle:
- * a hairline edge, a faint inner falloff and a soft, warm contact shadow
- * (`photo-print` in globals.css), film grain, and optionally a mat offset
- * behind it for depth. Corners stay square, in keeping with the grid.
+ * A photograph set on the page as a physical print rather than a pasted
+ * rectangle: a thin paper margin with a hairline edge, a warm layered contact
+ * shadow (`photo-print` in globals.css), and on the image itself a faint edge,
+ * light falloff and film grain (`photo-surface`). Corners stay square.
  */
 export function PhotoFrame({
   children,
   className,
   mat = "none",
-  matClassName,
+  reveal = false,
 }: PhotoFrameProps) {
   return (
     <div className="relative isolate">
@@ -36,14 +38,21 @@ export function PhotoFrame({
         <span
           aria-hidden="true"
           className={cn(
-            "absolute inset-0 -z-10 translate-y-(--mat-offset) bg-sand/45",
+            "photo-mat absolute inset-0 -z-10 translate-y-(--mat-offset)",
             mat === "start" ? "-translate-x-(--mat-offset)" : "translate-x-(--mat-offset)",
-            matClassName,
+            reveal && "animate-fade-in [animation-delay:700ms]",
           )}
         />
       )}
-      <div className={cn("photo-print grain relative overflow-hidden bg-linen", className)}>
-        {children}
+      <div className={cn("photo-print relative", reveal && "animate-fade-in", className)}>
+        <div
+          className={cn(
+            "photo-surface grain absolute inset-0 overflow-hidden bg-linen",
+            reveal && "animate-reveal [animation-delay:200ms]",
+          )}
+        >
+          {children}
+        </div>
       </div>
     </div>
   );

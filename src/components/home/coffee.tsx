@@ -29,7 +29,7 @@ const senses = [
 
 /**
  * Coffee — the magazine's third spread. A landscape photograph takes the
- * widest measure of the page so far (full bleed on small screens), and the
+ * widest measure of the page so far (the full measure on small screens), and the
  * sensory notes step diagonally beneath it, tied to their text by leader
  * lines like the ones on a printed menu.
  */
@@ -71,20 +71,20 @@ export function Coffee() {
         </Reveal>
 
         {/* Photograph */}
-        <figure className="col-span-12 -mx-(--gutter) mt-16 lg:col-span-8 lg:col-start-5 lg:row-start-3 lg:mx-0 lg:mt-20">
+        <figure className="col-span-12 mt-16 lg:col-span-8 lg:col-start-5 lg:row-start-3 lg:mx-0 lg:mt-20">
           <Reveal delay={150}>
-            <PhotoFrame className="aspect-[4/5] max-lg:photo-flush sm:aspect-[3/2]">
+            <PhotoFrame className="aspect-[4/5] sm:aspect-[3/2]">
               <Image
                 src={pourOverImage}
                 alt="Agua vertida desde una tetera de cobre sobre un filtro de café, con una jarra de vidrio debajo, en una mesa de madera."
                 fill
                 placeholder="blur"
-                sizes="(min-width: 90rem) 55rem, (min-width: 64rem) 62vw, (min-width: 40rem) 100vw, 190vw"
+                sizes="(min-width: 90rem) 55rem, (min-width: 64rem) 62vw, (min-width: 40rem) 92vw, 168vw"
                 className="object-cover object-[62%_50%] saturate-[.9]"
               />
             </PhotoFrame>
           </Reveal>
-          <figcaption className="mx-(--gutter) mt-4 flex items-baseline justify-between gap-6 text-xs text-ink-muted lg:mx-0">
+          <figcaption className="mt-4 flex items-baseline justify-between gap-6 text-xs text-ink-muted">
             <span className="eyebrow text-[0.6875rem] tabular-nums">Fig. 03</span>
             <span className="font-display text-sm italic">
               Agua, café y paciencia.

@@ -8,7 +8,8 @@ import { menu, menuNotice } from "@/config/menu";
 /**
  * Menu opening: a headline across the full measure, then a wide photograph
  * held to the left against a narrow column with the intro and a table of
- * contents. On small screens the photo bleeds off the left edge.
+ * contents. On small screens the print hangs from the left margin, its mat
+ * showing to the right.
  */
 export function MenuHero() {
   return (
@@ -37,11 +38,11 @@ export function MenuHero() {
         </h1>
 
         {/* Photograph */}
-        <figure className="col-span-12 -ml-(--gutter) mr-[8%] mt-12 sm:mt-16 lg:col-span-8 lg:mx-0 lg:mt-20">
+        <figure className="col-span-12 mr-[8%] mt-12 sm:mt-16 lg:col-span-8 lg:mx-0 lg:mt-20">
           <PhotoFrame
             mat="end"
-            matClassName="animate-fade-in [animation-delay:900ms]"
-            className="aspect-[4/5] animate-reveal [animation-delay:200ms] sm:aspect-[3/2]"
+            reveal
+            className="aspect-[4/5] sm:aspect-[3/2]"
           >
             <Image
               src={pauseImage}
@@ -50,11 +51,11 @@ export function MenuHero() {
               placeholder="blur"
               loading="eager"
               fetchPriority="high"
-              sizes="(min-width: 90rem) 55rem, (min-width: 64rem) 62vw, (min-width: 40rem) 92vw, 170vw"
+              sizes="(min-width: 90rem) 55rem, (min-width: 64rem) 62vw, (min-width: 40rem) 84vw, 154vw"
               className="object-cover saturate-[.9]"
             />
           </PhotoFrame>
-          <figcaption className="ml-(--gutter) mt-[calc(var(--mat-offset)+1rem)] flex items-baseline justify-between gap-6 text-xs text-ink-muted lg:ml-0">
+          <figcaption className="mt-[calc(var(--mat-offset)+1rem)] flex items-baseline justify-between gap-6 text-xs text-ink-muted">
             <span className="eyebrow text-[0.6875rem] tabular-nums">Fig. 01</span>
             <span className="font-display text-sm italic">
               Una taza, un momento.

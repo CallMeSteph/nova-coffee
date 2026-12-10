@@ -177,15 +177,24 @@ Para que el formulario envíe mensajes de verdad haría falta:
 
 ## Fotografías en la maquetación
 
-Las fotos se colocan con `PhotoFrame` (`src/components/ui/photo-frame.tsx`):
-se presentan como copias impresas, con un filete fino, una caída de luz
-discreta hacia las esquinas y una sombra de contacto cálida (utilidad
-`photo-print` en `globals.css`), además del grano. Las portadas de cada página
-y la lámina cuadrada de Nosotros llevan un paspartú de arena desplazado
-(`mat="start" | "end"`), siempre hacia el lado de la página y nunca hacia el
-borde por el que la foto sangra en móvil. Las fotos que ocupan todo el ancho en
-móvil usan `max-lg:photo-flush`, que retira sombra y filete. Las esquinas se
-mantienen rectas.
+Las fotos se colocan con `PhotoFrame` (`src/components/ui/photo-frame.tsx`) como
+copias impresas sobre la página:
+
+- `photo-print`: margen de papel fino (`--print-paper`, crema aclarado;
+  `--print-margin`, de 5 a 10 px), filete exterior y sombra de contacto cálida
+  en tres capas, siempre en tonos espresso y tostado, nunca negro puro.
+- `photo-surface`: filete donde la foto toca el papel y una caída de luz muy
+  leve hacia las esquinas, bajo el grano.
+- `photo-mat`: paspartú de arena desplazado (`mat="start" | "end"`,
+  `--mat-offset`) en las portadas de cada página y en la lámina cuadrada de
+  Nosotros, siempre hacia el interior de la página.
+- `reveal`: entrada de las fotos de portada. El papel aparece con un fundido y
+  la imagen se revela dentro; el recorte de la animación solo afecta a la capa
+  de la imagen, de modo que nunca recorta la sombra.
+
+En móvil, las fotos quedan dentro de los márgenes de la página para que la
+sombra y el paspartú se vean completos; conservan sus desplazamientos
+asimétricos. Las esquinas se mantienen rectas.
 
 ## SEO y seguridad
 
