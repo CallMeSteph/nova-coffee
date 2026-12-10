@@ -6,7 +6,7 @@ import { SoftText } from "@/components/ui/soft-text";
 /** The form, set like a letter beside a heading that holds still on desktop. */
 export function ContactMessage() {
   return (
-    <section aria-labelledby="contact-form-title" className="py-section">
+    <section id="formulario" aria-labelledby="contact-form-title" className="py-section">
       <Container className="grid grid-cols-12 items-start sm:gap-x-[24px] lg:gap-x-[40px]">
         <div className="col-span-12 lg:sticky lg:top-[calc(var(--header-height)+3rem)] lg:col-span-5">
           <Reveal>

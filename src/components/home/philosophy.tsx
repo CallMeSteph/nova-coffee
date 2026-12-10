@@ -1,6 +1,7 @@
 import Image from "next/image";
 import portafiltersImage from "@/assets/images/philosophy-portafilters.jpg";
 import { Container } from "@/components/ui/container";
+import { PhotoFrame } from "@/components/ui/photo-frame";
 import { Reveal } from "@/components/ui/reveal";
 import { SoftText } from "@/components/ui/soft-text";
 
@@ -75,7 +76,7 @@ export function Philosophy() {
         {/* Supporting photograph */}
         <figure className="col-span-12 -ml-(--gutter) mr-[18%] mt-16 sm:mr-[42%] lg:col-span-4 lg:mx-0 lg:mt-32">
           <Reveal>
-            <div className="grain relative aspect-[4/5] overflow-hidden bg-linen">
+            <PhotoFrame className="aspect-[4/5]">
               <Image
                 src={portafiltersImage}
                 alt="Dos portafiltros con mango de madera sobre una mesa oscura: uno con granos de café tostado y otro con café molido."
@@ -84,7 +85,7 @@ export function Philosophy() {
                 sizes="(min-width: 64rem) 57vw, (min-width: 40rem) 109vw, 154vw"
                 className="object-cover object-[20%_50%] saturate-[.9]"
               />
-            </div>
+            </PhotoFrame>
           </Reveal>
           <figcaption className="ml-(--gutter) mt-4 flex items-baseline justify-between gap-6 text-xs text-ink-muted lg:ml-0">
             <span className="eyebrow text-[0.6875rem] tabular-nums">Fig. 02</span>

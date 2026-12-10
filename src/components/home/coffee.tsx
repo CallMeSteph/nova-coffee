@@ -2,6 +2,7 @@ import Image from "next/image";
 import pourOverImage from "@/assets/images/coffee-pour-over.jpg";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
+import { PhotoFrame } from "@/components/ui/photo-frame";
 import { Reveal } from "@/components/ui/reveal";
 import { SoftText } from "@/components/ui/soft-text";
 import { primaryCta } from "@/config/site";
@@ -72,7 +73,7 @@ export function Coffee() {
         {/* Photograph */}
         <figure className="col-span-12 -mx-(--gutter) mt-16 lg:col-span-8 lg:col-start-5 lg:row-start-3 lg:mx-0 lg:mt-20">
           <Reveal delay={150}>
-            <div className="grain relative aspect-[4/5] overflow-hidden bg-linen sm:aspect-[3/2]">
+            <PhotoFrame className="aspect-[4/5] max-lg:photo-flush sm:aspect-[3/2]">
               <Image
                 src={pourOverImage}
                 alt="Agua vertida desde una tetera de cobre sobre un filtro de café, con una jarra de vidrio debajo, en una mesa de madera."
@@ -81,7 +82,7 @@ export function Coffee() {
                 sizes="(min-width: 90rem) 55rem, (min-width: 64rem) 62vw, (min-width: 40rem) 100vw, 190vw"
                 className="object-cover object-[62%_50%] saturate-[.9]"
               />
-            </div>
+            </PhotoFrame>
           </Reveal>
           <figcaption className="mx-(--gutter) mt-4 flex items-baseline justify-between gap-6 text-xs text-ink-muted lg:mx-0">
             <span className="eyebrow text-[0.6875rem] tabular-nums">Fig. 03</span>

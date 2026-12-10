@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Container } from "@/components/ui/container";
+import { PhotoFrame } from "@/components/ui/photo-frame";
 import { Reveal } from "@/components/ui/reveal";
 import { SoftText } from "@/components/ui/soft-text";
 import { moments, type Moment } from "@/config/about";
@@ -12,6 +13,7 @@ type PlateProps = {
   frameClassName: string;
   captionClassName?: string;
   imageClassName?: string;
+  mat?: "start" | "end";
 };
 
 function Plate({
@@ -21,11 +23,12 @@ function Plate({
   frameClassName,
   captionClassName,
   imageClassName,
+  mat,
 }: PlateProps) {
   return (
     <Reveal className={className}>
       <figure>
-        <div className={cn("grain relative overflow-hidden bg-linen", frameClassName)}>
+        <PhotoFrame mat={mat} className={frameClassName}>
           <Image
             src={moment.image}
             alt={moment.alt}
@@ -34,10 +37,11 @@ function Plate({
             sizes={sizes}
             className={cn("object-cover saturate-[.9]", imageClassName)}
           />
-        </div>
+        </PhotoFrame>
         <figcaption
           className={cn(
             "mt-4 flex items-baseline justify-between gap-6 text-xs text-ink-muted",
+            mat && "mt-[calc(var(--mat-offset)+1rem)]",
             captionClassName,
           )}
         >
@@ -104,6 +108,7 @@ export function AboutExperience() {
           className="col-span-12 ml-[32%] mt-24 sm:ml-[50%] lg:order-2 lg:col-span-4 lg:col-start-9 lg:ml-0 lg:mt-32"
           frameClassName="aspect-square"
           imageClassName="object-[64%_50%]"
+          mat="start"
         />
         <Note
           moment={moments.detail}
@@ -115,7 +120,7 @@ export function AboutExperience() {
           moment={moments.gathering}
           sizes="(min-width: 90rem) 62rem, (min-width: 64rem) 70vw, (min-width: 40rem) 100vw, 113vw"
           className="col-span-12 -mx-(--gutter) mt-24 lg:order-3 lg:col-span-8 lg:mx-0 lg:mt-32"
-          frameClassName="aspect-[4/3] sm:aspect-[3/2]"
+          frameClassName="aspect-[4/3] max-lg:photo-flush sm:aspect-[3/2]"
           captionClassName="px-(--gutter) lg:px-0"
         />
         <Note

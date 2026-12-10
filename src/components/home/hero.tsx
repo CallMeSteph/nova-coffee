@@ -2,6 +2,7 @@ import Image from "next/image";
 import heroImage from "@/assets/images/hero-cup.jpg";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
+import { PhotoFrame } from "@/components/ui/photo-frame";
 import { SoftText } from "@/components/ui/soft-text";
 import { primaryCta } from "@/config/site";
 
@@ -61,14 +62,18 @@ export function Hero() {
         <figure className="relative col-span-12 -mr-(--gutter) ml-[12%] mt-16 sm:ml-[28%] lg:col-span-5 lg:mx-0 lg:mt-0 lg:pt-10">
           <p
             aria-hidden="true"
-            className="eyebrow absolute -left-[36px] top-10 hidden text-[0.6875rem] text-ink-muted [writing-mode:vertical-rl] rotate-180 xl:block"
+            className="eyebrow absolute -left-[calc(36px+var(--mat-offset))] top-10 hidden text-[0.6875rem] text-ink-muted [writing-mode:vertical-rl] rotate-180 xl:block"
           >
             Un sorbo lento · Una mesa compartida
           </p>
 
           {/* Portrait on small screens; on desktop the height follows the
               viewport so headline, photo and CTAs share the first screen. */}
-          <div className="grain relative aspect-[4/5] overflow-hidden bg-linen animate-reveal [animation-delay:200ms] lg:aspect-auto lg:h-[clamp(28rem,calc(100svh-var(--header-height)-11rem),46rem)]">
+          <PhotoFrame
+            mat="start"
+            matClassName="animate-fade-in [animation-delay:900ms]"
+            className="aspect-[4/5] animate-reveal [animation-delay:200ms] lg:aspect-auto lg:h-[clamp(28rem,calc(100svh-var(--header-height)-11rem),46rem)]"
+          >
             <Image
               src={heroImage}
               alt="Taza de cerámica moteada con espresso y crema dorada, sobre una mesa de madera oscura con luz natural."
@@ -79,9 +84,9 @@ export function Hero() {
               sizes="(min-width: 64rem) 69rem, (min-width: 40rem) 135vw, 165vw"
               className="object-cover object-[54%_50%] saturate-[.9]"
             />
-          </div>
+          </PhotoFrame>
 
-          <figcaption className="mr-(--gutter) mt-4 flex items-baseline justify-between gap-6 text-xs text-ink-muted lg:mr-0">
+          <figcaption className="mr-(--gutter) mt-[calc(var(--mat-offset)+1rem)] flex items-baseline justify-between gap-6 text-xs text-ink-muted lg:mr-0">
             <span className="eyebrow text-[0.6875rem] tabular-nums">Fig. 01</span>
             <span className="font-display text-sm italic">
               Café de la mañana, luz natural.

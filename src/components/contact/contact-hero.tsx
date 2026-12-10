@@ -1,7 +1,14 @@
 import Image from "next/image";
 import twoCupsImage from "@/assets/images/contact-two-cups.jpg";
 import { Container } from "@/components/ui/container";
+import { ArrowIcon } from "@/components/ui/arrow-icon";
+import { PhotoFrame } from "@/components/ui/photo-frame";
 import { SoftText } from "@/components/ui/soft-text";
+
+const sectionLinks = [
+  { label: "Sobre este proyecto", href: "#informacion" },
+  { label: "Formulario de demostración", href: "#formulario" },
+] as const;
 
 /**
  * Contact opening: the headline runs across the page and the portrait hangs
@@ -35,7 +42,11 @@ export function ContactHero() {
 
         {/* Photograph */}
         <figure className="col-span-12 -mr-(--gutter) ml-[18%] mt-14 sm:ml-[36%] lg:col-span-5 lg:col-start-3 lg:mx-0 lg:mt-20">
-          <div className="grain relative aspect-[4/5] overflow-hidden bg-linen animate-reveal [animation-delay:200ms]">
+          <PhotoFrame
+            mat="start"
+            matClassName="animate-fade-in [animation-delay:900ms]"
+            className="aspect-[4/5] animate-reveal [animation-delay:200ms]"
+          >
             <Image
               src={twoCupsImage}
               alt="Dos tazas de café con arte latte, una junto a otra sobre una mesa de madera, con una planta al fondo."
@@ -46,8 +57,8 @@ export function ContactHero() {
               sizes="(min-width: 90rem) 64rem, (min-width: 64rem) 75vw, (min-width: 40rem) 124vw, 158vw"
               className="object-cover object-[47%_50%] saturate-[.9]"
             />
-          </div>
-          <figcaption className="mr-(--gutter) mt-4 flex items-baseline justify-between gap-6 text-xs text-ink-muted lg:mr-0">
+          </PhotoFrame>
+          <figcaption className="mr-(--gutter) mt-[calc(var(--mat-offset)+1rem)] flex items-baseline justify-between gap-6 text-xs text-ink-muted lg:mr-0">
             <span className="eyebrow text-[0.6875rem] tabular-nums">Fig. 01</span>
             <span className="font-display text-sm italic">Siempre mejor para dos.</span>
           </figcaption>
@@ -60,6 +71,24 @@ export function ContactHero() {
             Una pregunta, una idea o simplemente las ganas de saludar. Así
             empiezan las conversaciones que se recuerdan.
           </p>
+          {/* Shortcuts down the page: on a phone the form is several screens away. */}
+          <nav aria-label="En esta página" className="mt-10">
+            <ul className="border-b border-espresso/15">
+              {sectionLinks.map((link) => (
+                <li key={link.href} className="border-t border-espresso/15">
+                  <a
+                    href={link.href}
+                    className="group flex min-h-13 items-center justify-between gap-6 py-3 text-base"
+                  >
+                    <span className="underline decoration-transparent decoration-1 underline-offset-[6px] transition-[text-decoration-color] duration-(--duration-base) ease-(--ease-out-soft) group-hover:decoration-terracotta">
+                      {link.label}
+                    </span>
+                    <ArrowIcon className="rotate-90 text-roast transition-[translate] duration-(--duration-base) ease-(--ease-out-soft) group-hover:translate-y-1" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </Container>
     </section>

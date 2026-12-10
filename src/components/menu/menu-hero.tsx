@@ -1,6 +1,7 @@
 import Image from "next/image";
 import pauseImage from "@/assets/images/menu-pause.jpg";
 import { Container } from "@/components/ui/container";
+import { PhotoFrame } from "@/components/ui/photo-frame";
 import { SoftText } from "@/components/ui/soft-text";
 import { menu, menuNotice } from "@/config/menu";
 
@@ -31,12 +32,17 @@ export function MenuHero() {
             <SoftText>Una pau&shy;sa,</SoftText>{" "}
           </span>
           <em className="block text-roast animate-fade-up [animation-delay:180ms] [font-variation-settings:'SOFT'_100] sm:pl-[1.1em] lg:pl-[2.2em]">
-            <SoftText>a tu ma&shy;ne&shy;ra</SoftText>          </em>
+            <SoftText>a tu ma&shy;ne&shy;ra</SoftText>
+          </em>
         </h1>
 
         {/* Photograph */}
         <figure className="col-span-12 -ml-(--gutter) mr-[8%] mt-12 sm:mt-16 lg:col-span-8 lg:mx-0 lg:mt-20">
-          <div className="grain relative aspect-[4/5] overflow-hidden bg-linen animate-reveal [animation-delay:200ms] sm:aspect-[3/2]">
+          <PhotoFrame
+            mat="end"
+            matClassName="animate-fade-in [animation-delay:900ms]"
+            className="aspect-[4/5] animate-reveal [animation-delay:200ms] sm:aspect-[3/2]"
+          >
             <Image
               src={pauseImage}
               alt="Taza de café con arte latte vista desde arriba, sobre una superficie clara con sombras de hojas."
@@ -47,8 +53,8 @@ export function MenuHero() {
               sizes="(min-width: 90rem) 55rem, (min-width: 64rem) 62vw, (min-width: 40rem) 92vw, 170vw"
               className="object-cover saturate-[.9]"
             />
-          </div>
-          <figcaption className="ml-(--gutter) mt-4 flex items-baseline justify-between gap-6 text-xs text-ink-muted lg:ml-0">
+          </PhotoFrame>
+          <figcaption className="ml-(--gutter) mt-[calc(var(--mat-offset)+1rem)] flex items-baseline justify-between gap-6 text-xs text-ink-muted lg:ml-0">
             <span className="eyebrow text-[0.6875rem] tabular-nums">Fig. 01</span>
             <span className="font-display text-sm italic">
               Una taza, un momento.
