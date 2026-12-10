@@ -90,10 +90,9 @@ export function AboutExperience() {
         {/* Portrait, note at its foot */}
         <Plate
           moment={moments.pause}
-          sizes="(min-width: 90rem) 68rem, (min-width: 64rem) 75vw, (min-width: 40rem) 113vw, 158vw"
-          className="col-span-12 -ml-(--gutter) mr-[16%] mt-16 sm:mr-[40%] lg:col-span-5 lg:mx-0 lg:mt-28"
+          sizes="(min-width: 90rem) 68rem, (min-width: 64rem) 75vw, (min-width: 40rem) 102vw, 141vw"
+          className="col-span-12 mr-[16%] mt-16 sm:mr-[40%] lg:col-span-5 lg:mx-0 lg:mt-28"
           frameClassName="aspect-[4/5]"
-          captionClassName="pl-(--gutter) lg:pl-0"
           imageClassName="object-[47%_50%]"
         />
         <Note
@@ -118,10 +117,9 @@ export function AboutExperience() {
         {/* Wide landscape, note beside its foot */}
         <Plate
           moment={moments.gathering}
-          sizes="(min-width: 90rem) 62rem, (min-width: 64rem) 70vw, (min-width: 40rem) 100vw, 113vw"
-          className="col-span-12 -mx-(--gutter) mt-24 lg:order-3 lg:col-span-8 lg:mx-0 lg:mt-32"
-          frameClassName="aspect-[4/3] max-lg:photo-flush sm:aspect-[3/2]"
-          captionClassName="px-(--gutter) lg:px-0"
+          sizes="(min-width: 90rem) 62rem, (min-width: 64rem) 70vw, (min-width: 40rem) 92vw, 101vw"
+          className="col-span-12 mt-24 lg:order-3 lg:col-span-8 lg:mx-0 lg:mt-32"
+          frameClassName="aspect-[4/3] sm:aspect-[3/2]"
         />
         <Note
           moment={moments.gathering}

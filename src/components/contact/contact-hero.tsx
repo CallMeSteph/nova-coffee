@@ -13,7 +13,7 @@ const sectionLinks = [
 /**
  * Contact opening: the headline runs across the page and the portrait hangs
  * off-centre beneath it, with the intro at its foot. On small screens the
- * photo bleeds off the right edge.
+ * print hangs from the right margin, its mat showing to the left.
  */
 export function ContactHero() {
   return (
@@ -41,11 +41,11 @@ export function ContactHero() {
         </h1>
 
         {/* Photograph */}
-        <figure className="col-span-12 -mr-(--gutter) ml-[18%] mt-14 sm:ml-[36%] lg:col-span-5 lg:col-start-3 lg:mx-0 lg:mt-20">
+        <figure className="col-span-12 ml-[18%] mt-14 sm:ml-[36%] lg:col-span-5 lg:col-start-3 lg:mx-0 lg:mt-20">
           <PhotoFrame
             mat="start"
-            matClassName="animate-fade-in [animation-delay:900ms]"
-            className="aspect-[4/5] animate-reveal [animation-delay:200ms]"
+            reveal
+            className="aspect-[4/5]"
           >
             <Image
               src={twoCupsImage}
@@ -54,11 +54,11 @@ export function ContactHero() {
               placeholder="blur"
               loading="eager"
               fetchPriority="high"
-              sizes="(min-width: 90rem) 64rem, (min-width: 64rem) 75vw, (min-width: 40rem) 124vw, 158vw"
+              sizes="(min-width: 90rem) 64rem, (min-width: 64rem) 75vw, (min-width: 40rem) 110vw, 138vw"
               className="object-cover object-[47%_50%] saturate-[.9]"
             />
           </PhotoFrame>
-          <figcaption className="mr-(--gutter) mt-[calc(var(--mat-offset)+1rem)] flex items-baseline justify-between gap-6 text-xs text-ink-muted lg:mr-0">
+          <figcaption className="mt-[calc(var(--mat-offset)+1rem)] flex items-baseline justify-between gap-6 text-xs text-ink-muted">
             <span className="eyebrow text-[0.6875rem] tabular-nums">Fig. 01</span>
             <span className="font-display text-sm italic">Siempre mejor para dos.</span>
           </figcaption>
