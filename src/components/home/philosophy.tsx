@@ -30,7 +30,7 @@ const pillars = [
  * Philosophy — the magazine's second spread. Opens with the same running
  * head as the hero, sets a headline against an offset intro, then pairs a
  * smaller supporting photograph with the three pillars as a numbered index.
- * On small screens the photo bleeds off the left edge, mirroring the hero.
+ * On small screens the print hangs from the left margin, mirroring the hero.
  */
 export function Philosophy() {
   return (
@@ -74,7 +74,7 @@ export function Philosophy() {
         </Reveal>
 
         {/* Supporting photograph */}
-        <figure className="col-span-12 -ml-(--gutter) mr-[18%] mt-16 sm:mr-[42%] lg:col-span-4 lg:mx-0 lg:mt-32">
+        <figure className="col-span-12 mr-[18%] mt-16 sm:mr-[42%] lg:col-span-4 lg:mx-0 lg:mt-32">
           <Reveal>
             <PhotoFrame className="aspect-[4/5]">
               <Image
@@ -82,12 +82,12 @@ export function Philosophy() {
                 alt="Dos portafiltros con mango de madera sobre una mesa oscura: uno con granos de café tostado y otro con café molido."
                 fill
                 placeholder="blur"
-                sizes="(min-width: 64rem) 57vw, (min-width: 40rem) 109vw, 154vw"
+                sizes="(min-width: 64rem) 57vw, (min-width: 40rem) 98vw, 138vw"
                 className="object-cover object-[20%_50%] saturate-[.9]"
               />
             </PhotoFrame>
           </Reveal>
-          <figcaption className="ml-(--gutter) mt-4 flex items-baseline justify-between gap-6 text-xs text-ink-muted lg:ml-0">
+          <figcaption className="mt-4 flex items-baseline justify-between gap-6 text-xs text-ink-muted">
             <span className="eyebrow text-[0.6875rem] tabular-nums">Fig. 02</span>
             <span className="font-display text-sm italic">El grano, antes y después.</span>
           </figcaption>

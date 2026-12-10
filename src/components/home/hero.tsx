@@ -9,8 +9,8 @@ import { primaryCta } from "@/config/site";
 /**
  * Home hero, composed like a magazine cover: a running head with issue
  * number, a large serif headline on the left seven columns and a captioned
- * portrait photograph on the right five. On small screens the photo bleeds
- * off the right edge to keep the composition asymmetric.
+ * portrait photograph on the right five. On small screens the print hangs
+ * from the right margin, its mat showing to the left.
  */
 export function Hero() {
   return (
@@ -59,7 +59,7 @@ export function Hero() {
         </div>
 
         {/* Photograph */}
-        <figure className="relative col-span-12 -mr-(--gutter) ml-[12%] mt-16 sm:ml-[28%] lg:col-span-5 lg:mx-0 lg:mt-0 lg:pt-10">
+        <figure className="relative col-span-12 ml-[12%] mt-16 sm:ml-[28%] lg:col-span-5 lg:mx-0 lg:mt-0 lg:pt-10">
           <p
             aria-hidden="true"
             className="eyebrow absolute -left-[calc(36px+var(--mat-offset))] top-10 hidden text-[0.6875rem] text-ink-muted [writing-mode:vertical-rl] rotate-180 xl:block"
@@ -71,8 +71,8 @@ export function Hero() {
               viewport so headline, photo and CTAs share the first screen. */}
           <PhotoFrame
             mat="start"
-            matClassName="animate-fade-in [animation-delay:900ms]"
-            className="aspect-[4/5] animate-reveal [animation-delay:200ms] lg:aspect-auto lg:h-[clamp(28rem,calc(100svh-var(--header-height)-11rem),46rem)]"
+            reveal
+            className="aspect-[4/5] lg:aspect-auto lg:h-[clamp(28rem,calc(100svh-var(--header-height)-11rem),46rem)]"
           >
             <Image
               src={heroImage}
@@ -81,12 +81,12 @@ export function Hero() {
               placeholder="blur"
               loading="eager"
               fetchPriority="high"
-              sizes="(min-width: 64rem) 69rem, (min-width: 40rem) 135vw, 165vw"
+              sizes="(min-width: 64rem) 69rem, (min-width: 40rem) 122vw, 148vw"
               className="object-cover object-[54%_50%] saturate-[.9]"
             />
           </PhotoFrame>
 
-          <figcaption className="mr-(--gutter) mt-[calc(var(--mat-offset)+1rem)] flex items-baseline justify-between gap-6 text-xs text-ink-muted lg:mr-0">
+          <figcaption className="mt-[calc(var(--mat-offset)+1rem)] flex items-baseline justify-between gap-6 text-xs text-ink-muted">
             <span className="eyebrow text-[0.6875rem] tabular-nums">Fig. 01</span>
             <span className="font-display text-sm italic">
               Café de la mañana, luz natural.
